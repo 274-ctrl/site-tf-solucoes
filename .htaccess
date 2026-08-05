@@ -1,0 +1,187 @@
+DirectoryIndex index.html index.php
+# ============================================================================
+# .HTACCESS - TF SOLUÇÕES TECNOLÓGICAS
+# ============================================================================
+# Versão Produção - Eng. Sênior (12 anos)
+# Última revisão: 2026-06-11
+#
+# OBJETIVO: Segurança, performance e SEO em nível enterprise
+#
+# ESTAGIÁRIO: Este arquivo é lido a CADA requisição. Erro de sintaxe = site fora.
+# Sempre teste em staging antes: apachectl configtest
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. SEGURANÇA BÁSICA
+# ----------------------------------------------------------------------------
+
+# Desativa listagem de diretórios (evita expor /img/, /logs/)
+Options -Indexes
+
+# Protege arquivos sensíveis
+<FilesMatch "(\.env|\.git|composer\.lock|package-lock\.json|logs|vendor)">
+    Require all denied
+</FilesMatch>
+
+# Protege o enviar.php de acesso direto via GET (só aceita POST)
+<Files "enviar.php">
+    <RequireAll>
+        Require method POST
+    </RequireAll>
+</Files>
+
+# ----------------------------------------------------------------------------
+# 2. HTTPS OBRIGATÓRIO + HSTS
+# ----------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Força HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Força www (ou remova se preferir sem www)
+    # RewriteCond %{HTTP_HOST} !^www\. [NC]
+    # RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Remove trailing slash (SEO)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)/$ /$1 [L,R=301]
+</IfModule>
+
+# HSTS - Informa ao navegador para SEMPRE usar HTTPS por 1 ano
+# ESTAGIÁRIO: Só ative após confirmar que HTTPS funciona 100%
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# 3. HEADERS DE SEGURANÇA (OWASP)
+# ----------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Impede MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Bloqueia site em iframe (clickjacking)
+    Header always set X-Frame-Options "DENY"
+    
+    # XSS Protection (legado, mas útil)
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Controla referrer
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Permissions Policy - desativa recursos não usados
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+    
+    # Content Security Policy - PROTEÇÃO PRINCIPAL CONTRA XSS
+    # ESTAGIÁRIO: CSP é complexo. Comece em modo report-only, depois bloqueie
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# 4. COMPRESSÃO GZIP/BROTLI
+# ----------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    # Comprime HTML, CSS, JS, JSON, XML, fontes
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml+rss application/atom+xml
+    AddOutputFilterByType DEFLATE font/ttf font/otf font/woff font/woff2
+    AddOutputFilterByType DEFLATE image/svg+xml
+    
+    # Remove bugs de browsers antigos
+    BrowserMatch ^Mozilla/4 gzip-only-text/html
+    BrowserMatch ^Mozilla/4\.0[678] no-gzip
+    BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# 5. CACHE DE NAVEGADOR (PERFORMANCE)
+# ----------------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # HTML - 1 hora (sempre fresco)
+    ExpiresByType text/html "access plus 1 hour"
+    
+    # CSS/JS - 1 ano (use versionamento ?v=1.2)
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    
+    # Imagens - 1 mês
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    
+    # Fontes - 1 ano
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# 6. SEGURANÇA PHP
+# ----------------------------------------------------------------------------
+<IfModule mod_php.c>
+    # Esconde versão do PHP
+    php_flag expose_php off
+    # Limita upload (ajuste conforme necessidade)
+    php_value upload_max_filesize 5M
+    php_value post_max_size 5M
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# 7. PROTEÇÃO CONTRA ATAQUES COMUNS
+# ----------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    # Bloqueia user-agents suspeitos
+    RewriteCond %{HTTP_USER_AGENT} (libwww-perl|wget|python|nikto|scan|acunetix) [NC,OR]
+    # Bloqueia query strings maliciosas
+    RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} base64_encode.*\(.*\) [OR]
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.) [OR]
+    RewriteCond %{QUERY_STRING} (localhost|127\.0\.1) [NC]
+    RewriteRule ^(.*)$ - [F,L]
+</IfModule>
+
+
+# Proteger config.php
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Proteger .env
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# ----------------------------------------------------------------------------
+# 8. PÁGINAS DE ERRO PERSONALIZADAS
+# ----------------------------------------------------------------------------
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+ErrorDocument 500 /500.html
+
+# ----------------------------------------------------------------------------
+# 9. CONFIGURAÇÕES FINAIS
+# ----------------------------------------------------------------------------
+# Charset padrão
+AddDefaultCharset UTF-8
+
+# Server signature off
+ServerSignature Off
+
+# ----------------------------------------------------------------------------
+# CHECKLIST PÓS-DEPLOY PARA ESTAGIÁRIO:
+# ----------------------------------------------------------------------------
+# [ ] 1. Teste HTTPS: https://www.ssllabs.com/ssltest/
+# [ ] 2. Teste headers: https://securityheaders.com/
+# [ ] 3. Teste CSP: abra console do navegador, veja erros
+# [ ] 4. Teste compressão: https://checkgzipcompression.com/
+# [ ] 5. Monitore logs: tail -f /var/log/apache2/error.log
+#
+# Se algo quebrar, comente a linha do CSP primeiro - é o mais restritivo
+# ============================================================================

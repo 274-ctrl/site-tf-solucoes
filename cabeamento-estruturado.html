@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabeamento Estruturado | TF Soluções Tecnológicas</title>
+    <meta name="description" content="Projetos de cabeamento estruturado da TF Soluções Tecnológicas. Infraestrutura de rede certificada para empresas no Rio de Janeiro.">
+    
+    <!-- TF Soluções - Favicon oficial -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+    <meta name="theme-color" content="#0a2540">
+      
+    <link rel="canonical" href="https://www.tfst.com.br/cabeamento-estruturado.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary:   #0a2540;
+            --secondary: #00a9e0;
+            --highlight: #2fdd92;
+            --light:     #f0f4f8;
+            --dark:      #061e36;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--light);
+            color: #333;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border: none;
+            outline: none;
+            box-shadow: none;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color .3s;
+        }
+        .navbar a:hover { color: var(--secondary); }
+
+        main { padding-top: 64px; margin-top: 0; }
+
+        /* =======================================================
+           NOVO HERO CINEMÁTICO (CABEAMENTO ESTRUTURADO)
+           ======================================================= */
+        .hero-tech {
+            position: relative;
+            background-color: var(--dark);
+            /* A imagem futurista vai aqui: */
+            background-image: url('img/hero-cabeamento-bg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax sutil */
+            padding: 140px 20px 120px;
+            color: #fff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        /* Máscara escura para garantir a leitura do texto sobre a imagem */
+        .hero-tech::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(6,30,54,0.95) 0%, rgba(6,30,54,0.3) 50%, rgba(6,30,54,0.95) 100%);
+            z-index: 1;
+        }
+
+        .hero-tech .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-col {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Atraso na segunda coluna para dar efeito de cascata */
+        .hero-col-right {
+            animation-delay: 0.3s;
+        }
+
+        .hero-tech h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 15px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero-tech h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .hero-tech p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            font-weight: 300;
+            max-width: 90%;
+        }
+
+        /* Botão Interativo com Efeito Glow */
+        .btn-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 169, 224, 0.2);
+            border: 2px solid var(--secondary);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 15px rgba(0, 169, 224, 0.4);
+        }
+
+        .btn-glow:hover {
+            background: var(--secondary);
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 169, 224, 0.8);
+            color: #0a2540; 
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ======================================================= */
+
+        /* CONTAINER E SEÇÕES GERAIS */
+        .container { max-width: 1200px; margin: auto; padding: 0 20px; }
+        section    { padding: 60px 0; }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+        .section-header p { color: #666; max-width: 600px; margin: 0 auto; }
+
+        /* BLOCO DE PROJETO */
+        .project-block { margin-bottom: 70px; }
+        .project-block:last-of-type { margin-bottom: 0; }
+
+        .project-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 30px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid var(--secondary);
+        }
+        .project-title .badge {
+            background: var(--secondary);
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+        .project-title h3 { color: var(--primary); font-size: 1.5rem; }
+
+        /* GRID DE MÍDIA DAS FOTOS */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .media-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,.08);
+            transition: transform .3s, box-shadow .3s;
+        }
+        .media-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.14);
+        }
+        .media-card .caption { padding: 16px 20px; }
+        .media-card .caption h4 { color: var(--primary); font-size: 1rem; margin-bottom: 4px; }
+        .media-card .caption p { color: #777; font-size: .875rem; }
+
+        /* GRID E ESTILO PARA VÍDEOS VERTICAIS (LADO A LADO) */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        
+        .media-card.vertical-video {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--dark) 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,.08);
+            transition: transform .3s, box-shadow .3s;
+        }
+        .media-card.vertical-video:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.14);
+        }
+        .media-card.vertical-video .video-wrap {
+            position: relative;
+            height: 550px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+            overflow: hidden;
+        }
+        .media-card.vertical-video video {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+            background-color: #000;
+        }
+        .media-card.vertical-video .caption h4 { color: #fff; }
+        .media-card.vertical-video .caption p { color: #a0aec0; }
+
+        /* FOTOS */
+        .media-card.foto { cursor: pointer; }
+        .media-card.foto .img-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+            background: #e2e8f0;
+        }
+        .media-card.foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s;
+        }
+        .media-card.foto:hover img { transform: scale(1.06); }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.92);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.5);
+            object-fit: contain;
+        }
+        .lightbox .close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            opacity: .8;
+            transition: opacity .2s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+        .lightbox .close:hover { opacity: 1; }
+
+        /* BOTÃO VOLTAR */
+        .cta-wrap { text-align: center; margin-top: 60px; }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--secondary);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background .3s, transform .3s;
+        }
+        .back-btn:hover { background: #008fbb; transform: translateY(-2px); }
+
+        /* RODAPÉ */
+        .footer {
+            background: #061e36;
+            color: var(--light);
+            padding: 60px 0 40px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,169,224,.2);
+        }
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-column h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-column p { margin: 12px 0; line-height: 1.8; color: #cbd5e1; }
+        .footer-column a { color: var(--secondary); text-decoration: none; transition: opacity .3s; }
+        .footer-column a:hover { opacity: .8; }
+        .footer-logo { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .footer-logo span { color: var(--secondary); }
+        .footer-divider {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            color: #8a9bb0;
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVIDADE */
+        @media(max-width:992px){
+            .hero-tech .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-tech::before {
+                background: rgba(6,30,54,0.85); 
+            }
+            .hero-tech p {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+            .footer .container { grid-template-columns: 1fr; gap: 30px; }
+        }
+        @media(max-width:768px){
+            .video-grid { grid-template-columns: 1fr; }
+            .media-card.vertical-video .video-wrap { height: 75vh; }
+        }
+        @media(max-width:600px){
+            .gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" role="navigation" aria-label="Menu principal">
+        <div class="container">
+            <a href="index.html">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar para TF Soluções
+            </a>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO CINEMÁTICO -->
+        <section class="hero-tech" aria-labelledby="page-title">
+            <div class="container">
+                
+                <!-- Coluna da Esquerda -->
+                <div class="hero-col hero-col-left">
+                    <h1 id="page-title">Cabeamento<br>Estruturado</h1>
+                    <p>Infraestrutura de rede organizada e certificada para alta performance.</p>
+                </div>
+
+                <!-- Coluna da Direita -->
+                <div class="hero-col hero-col-right">
+                    <h2>Prepare sua rede<br>para o futuro</h2>
+                    <p>Infraestrutura profissional, organizada e de alta velocidade.</p>
+                    
+                    <a href="#projetos" class="btn-glow">
+                        SAIBA MAIS <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PROJETOS -->
+        <section id="projetos">
+            <div class="container">
+
+                <div class="section-header">
+                    <h2>Projetos Realizados</h2>
+                    <p>Confira os trabalhos executados pela nossa equipe especializada</p>
+                </div>
+
+                <!-- =============================================
+                     VÍDEOS DE IMPLEMENTAÇÃO
+                     ============================================= -->
+                <div class="project-block">
+                    <div class="project-title">
+                        <span class="badge" style="background: var(--highlight); color: var(--dark);">Destaque</span>
+                        <h3>Implementação na Prática</h3>
+                    </div>
+                    
+                    <div class="video-grid">
+                        <!-- VÍDEO 1 -->
+                        <div class="media-card vertical-video">
+                            <div class="video-wrap">
+                                <video
+                                    controls
+                                    preload="metadata"
+                                    aria-label="Vídeo de implementação 1">
+                                    <source src="img/servicos/cabeamento-estruturado/video1.mp4" type="video/mp4">
+                                    Seu navegador não suporta reprodução de vídeo.
+                                </video>
+                            </div>
+                            <div class="caption">
+                                <h4>Organização de Rack</h4>
+                                <p>Estruturação e testes iniciais</p>
+                            </div>
+                        </div>
+
+                        <!-- VÍDEO 2 -->
+                        <div class="media-card vertical-video">
+                            <div class="video-wrap">
+                                <video
+                                    controls
+                                    preload="metadata"
+                                    aria-label="Vídeo de implementação 2">
+                                    <source src="img/servicos/cabeamento-estruturado/video2.mp4" type="video/mp4">
+                                    Seu navegador não suporta reprodução de vídeo.
+                                </video>
+                            </div>
+                            <div class="caption">
+                                <h4>Organização de Rack</h4>
+                                <p>Infraestrutura de alta performance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =============================================
+                     BARRA SPACE CENTER (Fotos)
+                     ============================================= -->
+                <div class="project-block">
+                    <div class="project-title">
+                        <span class="badge">Projeto</span>
+                        <h3>Barra Space Center</h3>
+                    </div>
+                    <div class="gallery">
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/barra-space/foto1.jpg','Barra Space Center — foto 1')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/barra-space/foto1.jpg" alt="Cabeamento Estruturado — Barra Space Center, foto 1" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>Barra Space Center</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/barra-space/foto2.jpg','Barra Space Center — foto 2')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/barra-space/foto2.jpg" alt="Cabeamento Estruturado — Barra Space Center, foto 2" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>Barra Space Center</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/barra-space/foto3.jpg','Barra Space Center — foto 3')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/barra-space/foto3.jpg" alt="Cabeamento Estruturado — Barra Space Center, foto 3" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>Barra Space Center</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/barra-space/foto4.jpg','Barra Space Center — foto 4')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/barra-space/foto4.jpg" alt="Cabeamento Estruturado — Barra Space Center, foto 4" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>Barra Space Center</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/barra-space/foto5.jpg','Barra Space Center — foto 5')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/barra-space/foto5.jpg" alt="Cabeamento Estruturado — Barra Space Center, foto 5" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>Barra Space Center</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/barra-space/foto6.jpg','Barra Space Center — foto 6')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/barra-space/foto6.jpg" alt="Cabeamento Estruturado — Barra Space Center, foto 6" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>Barra Space Center</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =============================================
+                     SPEC MANUTENÇÃO E PROJETOS (Fotos)
+                     ============================================= -->
+                <div class="project-block">
+                    <div class="project-title">
+                        <span class="badge">Projeto</span>
+                        <h3>SPEC Manutenção e Projetos</h3>
+                    </div>
+                    <div class="gallery">
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/spec/foto1.jpg','SPEC Manutenção — foto 1')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/spec/foto1.jpg" alt="Cabeamento Estruturado — SPEC Manutenção, foto 1" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>SPEC Manutenção e Projetos</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/spec/foto2.jpg','SPEC Manutenção — foto 2')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/spec/foto2.jpg" alt="Cabeamento Estruturado — SPEC Manutenção, foto 2" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>SPEC Manutenção e Projetos</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/spec/foto3.jpg','SPEC Manutenção — foto 3')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/spec/foto3.jpg" alt="Cabeamento Estruturado — SPEC Manutenção, foto 3" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>SPEC Manutenção e Projetos</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/spec/foto4.jpg','SPEC Manutenção — foto 4')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/spec/foto4.jpg" alt="Cabeamento Estruturado — SPEC Manutenção, foto 4" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>SPEC Manutenção e Projetos</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/spec/foto5.jpg','SPEC Manutenção — foto 5')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/spec/foto5.jpg" alt="Cabeamento Estruturado — SPEC Manutenção, foto 5" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>SPEC Manutenção e Projetos</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                        <div class="media-card foto" onclick="openLightbox('img/servicos/cabeamento-estruturado/spec/foto6.jpg','SPEC Manutenção — foto 6')">
+                            <div class="img-wrap"><img src="img/servicos/cabeamento-estruturado/spec/foto6.jpg" alt="Cabeamento Estruturado — SPEC Manutenção, foto 6" loading="lazy" width="320" height="220"></div>
+                            <div class="caption"><h4>SPEC Manutenção e Projetos</h4><p>Cabeamento estruturado</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-wrap">
+                    <a href="index.html#contact" class="back-btn">
+                        <i class="bi bi-grid" aria-hidden="true"></i> Solicitar orçamento
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
+        <button class="close" onclick="closeLightbox()" aria-label="Fechar">&times;</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-column">
+                <h3><i class="bi bi-lightning-fill"></i> TF Soluções Tecnológicas.</h3>
+                <p class="footer-logo" style="font-size:0.95rem;margin-bottom:16px;margin-top:-8px;color:#cbd5e1">Thiago Franco Soluções Tecnológicas</p>
+                <p>Soluções tecnológicas completas para residências e empresas no Rio de Janeiro, com excelência, transparência e pontualidade.</p>
+                <p style="margin-top:16px;font-size:0.85rem;color:#8a9bb0">CNPJ: 42.773.533/0001-56</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Serviços</h3>
+                <p><a href="controle-acesso.html">Controle de Acesso</a></p>
+                <p><a href="automacao-residencial.html">Automação Residencial</a></p>
+                <p><a href="cabeamento-estruturado.html">Cabeamento Estruturado</a></p>
+                <p><a href="cftv-ip.html">CFTV IP</a></p>
+                <p><a href="vms.html">VMS</a></p>
+                <p><a href="assistencia-tecnica.html">Assistência Técnica</a></p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <p>
+                    <i class="bi bi-telephone-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    <a href="tel:+5521970239130">(21) 97023-9130</a>
+                </p>
+                <p>
+                    <i class="bi bi-envelope-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    <a href="mailto:contato@tfst.com.br">contato@tfst.com.br</a>
+                </p>
+                <p>
+                    <i class="bi bi-geo-alt-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    Rio de Janeiro - RJ, Brasil
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-divider">
+            <p>&copy; 2026 TF Soluções Tecnológicas. Todos os direitos reservados. | Criado por KodIATech desenvolvimento de software.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openLightbox(src, alt) {
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            img.alt = alt || '';
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.getElementById('lightbox-img').src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        document.querySelectorAll('.media-card.vertical-video video').forEach(video => {
+            video.addEventListener('play',  () => video.closest('.media-card').classList.add('playing'));
+            video.addEventListener('pause', () => video.closest('.media-card').classList.remove('playing'));
+            video.addEventListener('ended', () => video.closest('.media-card').classList.remove('playing'));
+        });
+
+        document.querySelectorAll('.media-card.foto img').forEach(img => {
+            img.addEventListener('error', () => {
+                img.closest('.media-card').style.display = 'none';
+            });
+        });
+    </script>
+
+</body>
+</html>

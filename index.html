@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TF Soluções Tecnológicas | Automação, CFTV e TI no RJ</title>
+    <meta name="description" content="Controle de acesso, automação residencial, CFTV IP, cabeamento estruturado e assistência técnica no Rio de Janeiro.">
+    
+    <!-- TF Soluções - Favicon oficial -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+    <meta name="theme-color" content="#0a2540">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        :root{--primary:#0a2540;--secondary:#00a9e0;--highlight:#2fdd92;--bg:#f0f4f8;--text:#333;--light:#f0f4f8;--card:#fff}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Roboto',sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+        h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:700;color:var(--primary);line-height:1.2}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        section{padding:80px 0}
+        .fade-in{opacity:0;transform:translateY(30px);transition:opacity .6s ease-out,transform .6s ease-out}
+        .fade-in.visible{opacity:1;transform:translateY(0)}
+        .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+        .skip-link:focus{left:10px;top:10px;width:auto;height:auto;background:#fff;color:#000;padding:12px;z-index:9999;border-radius:4px}
+
+        /* NAVBAR */
+        .navbar{background:var(--primary);color:var(--light);padding:1rem 0;position:fixed;width:100%;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+        .navbar .container{display:flex;justify-content:space-between;align-items:center}
+        .navbar-logo{font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:600;color:var(--light);text-decoration:none;white-space:nowrap}
+        .navbar-logo span{color:var(--secondary)}
+        .nav-links{display:flex;gap:32px;margin-left:auto}
+        .nav-links a{color:var(--light);text-decoration:none;font-weight:400;white-space:nowrap}
+        .nav-links a:hover{color:var(--secondary)}
+
+        /* HERO */
+        #hero{position:relative;background:#0a2540;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:80px;overflow:hidden}
+        .camera-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;z-index:1}
+        .camera{position:relative;overflow:hidden;background:#000;transition:all .4s ease;filter:blur(8px) brightness(.35) grayscale(1);transform:scale(1.02)}
+        .camera video{width:100%;height:100%;object-fit:cover;display:block}
+        .camera::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.15) 0 2px,transparent 2px 4px);mix-blend-mode:overlay;pointer-events:none}
+        .camera.active{filter:blur(0) brightness(1) grayscale(0);transform:scale(1);z-index:2;box-shadow:0 0 0 2px var(--secondary),0 0 25px rgba(0,169,224,.5)}
+        .hero-content{position:relative;z-index:10}
+        .hero-content h1{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:20px;color:#fff}
+        .hero-content p{font-size:1.1rem;margin-bottom:30px;max-width:600px;margin:0 auto 30px}
+        .cta-button{background:var(--secondary);color:#fff;padding:14px 28px;border-radius:50px;text-decoration:none;font-weight:700;display:inline-block;transition:.3s;position:relative;isolation:isolate}
+        .cta-button:hover{background:#008fbb;transform:translateY(-2px)}
+        .cta-button::before{content:'';position:absolute;inset:-6px;border-radius:50px;border:2px solid var(--secondary);opacity:.6;animation:radar 2.5s cubic-bezier(.4,0,.6,1) infinite;z-index:-1}
+        .cta-button:hover::before{animation-duration:1.2s}
+        @keyframes radar{0%{transform:scale(.9);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+        @media (prefers-reduced-motion:reduce){.camera{filter:none!important;transition:none}.cta-button::before{animation:none}}
+
+        /* SERVIÇOS */
+        #services{background:var(--bg)}
+        .section-title{text-align:center;margin-bottom:50px;font-size:2.2rem;color:var(--primary)}
+        .section-title::after{content:'';display:block;width:50px;height:3px;background:var(--secondary);margin:12px auto 0;border-radius:2px}
+        .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto}
+        .service-card{background:#fff;padding:32px 24px;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.06);text-align:center;transition:transform .2s,box-shadow .2s;text-decoration:none;color:inherit;display:block;transform-style:preserve-3d;will-change:transform}
+        .service-card:hover{box-shadow:0 8px 25px rgba(0,169,224,.15)}
+        .service-card .icon{font-size:2.5rem;color:var(--secondary);margin-bottom:16px;line-height:1;transform:translateZ(30px);transition:.2s}
+        .service-card h3{font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:12px;transform:translateZ(20px)}
+        .service-card p{font-size:.875rem;color:#5a6b7c;line-height:1.5;margin:0;transform:translateZ(15px)}
+
+        /* SOBRE */
+        #about{background:#fff}
+        .about-content{display:flex;align-items:center;gap:50px}
+        .about-text{flex:1}.about-image{flex:1;text-align:center}
+        .about-image img{max-width:380px;width:100%;border-radius:12px;box-shadow:0 12px 35px rgba(10,37,64,.18);object-fit:cover;aspect-ratio:1/1}
+        .about-text h3{margin-top:20px;color:var(--secondary)}
+
+        /* CLIENTES */
+        .client-card{background:#fff;padding:30px;margin-bottom:30px;border-left:5px solid var(--secondary);border-radius:5px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;align-items:center;gap:30px}
+        .client-card img{width:120px;height:120px;object-fit:contain;border-radius:8px;background:#fff;padding:10px;flex-shrink:0}
+        .client-card h3{color:var(--primary);margin-bottom:15px}
+
+        /* CONTATO */
+        #contact{background:#0a2540;color:#e6eef6;padding:80px 0}
+        #contact .section-title{color:#fff;font-size:2.4rem}
+        .contact-wrapper{display:grid;grid-template-columns:1.1fr 1.4fr;gap:50px;align-items:start;max-width:1100px;margin:0 auto}
+        .contact-info>p{font-size:1rem;line-height:1.6;color:#cbd5e1;margin-bottom:24px}
+        .contact-details{background:#0f2947;padding:24px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+        
+        /* Links interativos de contato */
+        .contact-details p, .contact-details a.whatsapp-link {display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:.95rem;color:#e6eef6;text-decoration:none;transition:color .3s}
+        .contact-details a.whatsapp-link:hover {color: var(--secondary);}
+        .contact-details p:last-child{margin-bottom:0}
+        .contact-details i{color:var(--secondary);font-size:1.1rem;width:20px;text-align:center}
+        
+        .contact-form label{display:block;font-size:.9rem;font-weight:600;color:#e6eef6;margin-bottom:6px}
+        .contact-form input,.contact-form select,.contact-form textarea{width:100%;background:#0d2038;border:1px solid #1a365d;color:#e6eef6;padding:12px 14px;border-radius:6px;font-size:.9rem;font-family:inherit;transition:border-color .2s}
+        .contact-form input::placeholder,.contact-form textarea::placeholder{color:#8a9bb0}
+        .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:var(--secondary);box-shadow:0 0 0 2px rgba(0,169,224,.2)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .form-group{margin-bottom:18px}
+        .submit-button{background:var(--highlight);color:var(--primary);padding:14px 28px;border-radius:50px;font-weight:700;border:none;cursor:pointer;width:100%;font-size:1rem;margin-top:10px}
+        .submit-button:hover{background:#27b87a}
+
+        /* RODAPÉ — REFATORADO */
+        .footer {
+            background: #061e36;
+            color: var(--light);
+            padding: 60px 0 40px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,169,224,.2);
+        }
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-column h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-column p {
+            margin: 12px 0;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+        .footer-column a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: opacity .3s;
+        }
+        .footer-column a:hover {
+            opacity: .8;
+        }
+        .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .footer-logo span { color: var(--secondary); }
+        .footer-divider {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            color: #8a9bb0;
+            font-size: 0.85rem;
+        }
+
+        @media(max-width:992px){
+            .services-grid{grid-template-columns:repeat(2,1fr)}
+            .about-content,.contact-wrapper{grid-template-columns:1fr;flex-direction:column}
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        @media(max-width:600px){
+            .services-grid{grid-template-columns:1fr}
+            .nav-links{display:none}
+            .form-row{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para conteúdo</a>
+    <header class="navbar">
+        <div class="container">
+            <a href="#hero" class="navbar-logo">TF Soluções Tecnológicas<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#services">Serviços</a>
+                <a href="#about">Sobre Nós</a>
+                <a href="#clients">Clientes</a>
+                <a href="#contact">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section id="hero">
+            <div class="camera-grid" aria-hidden="true">
+                <div class="camera"><video src="img/cam1.mp4" autoplay muted loop playsinline></video></div>
+                <div class="camera"><video src="img/cam2.mp4" autoplay muted loop playsinline></video></div>
+                <div class="camera"><video src="img/cam3.mp4" autoplay muted loop playsinline></video></div>
+                <div class="camera"><video src="img/cam4.mp4" autoplay muted loop playsinline></video></div>
+                <div class="camera"><video src="img/cam5.mp4" autoplay muted loop playsinline></video></div>
+                <div class="camera"><video src="img/cam6.mp4" autoplay muted loop playsinline></video></div>
+            </div>
+            <div class="hero-content fade-in">
+                <h1>Inovação e Segurança ao seu Alcance</h1>
+                <p>Soluções tecnológicas completas para residências e empresas, com excelência, transparência e pontualidade.</p>
+                <a href="#services" class="cta-button">Conheça Nossas Soluções</a>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title fade-in">Nossos Serviços</h2>
+                <div class="services-grid">
+                    <a href="controle-acesso.html" class="service-card fade-in"><div class="icon"><i class="bi bi-fingerprint"></i></div><h3>Controle de Acesso</h3><p>Sistemas modernos para gestão de entrada e segurança, incluindo reconhecimento facial e catracas.</p></a>
+                    <a href="automacao-residencial.html" class="service-card fade-in"><div class="icon"><i class="bi bi-house-gear-fill"></i></div><h3>Automação Residencial</h3><p>Transforme sua casa em um lar inteligente, controlando iluminação, clima e segurança com facilidade.</p></a>
+                    <a href="cabeamento-estruturado.html" class="service-card fade-in"><div class="icon"><i class="bi bi-hdd-network-fill"></i></div><h3>Cabeamento Estruturado</h3><p>Infraestrutura de rede robusta e organizada para garantir a máxima performance e confiabilidade.</p></a>
+                    <a href="cftv-ip.html" class="service-card fade-in"><div class="icon"><i class="bi bi-camera-video-fill"></i></div><h3>CFTV IP</h3><p>Instalação de sistemas de vigilância Full HD com alta definição e acesso remoto.</p></a>
+                    <a href="vms.html" class="service-card fade-in"><div class="icon"><i class="bi bi-hdd-stack-fill"></i></div><h3>VMS</h3><p>Software de gerenciamento de vídeo para monitoramento centralizado e gravação inteligente.</p></a>
+                    <a href="assistencia-tecnica.html" class="service-card fade-in"><div class="icon"><i class="bi bi-tools"></i></div><h3>Assistência Técnica</h3><p>Suporte especializado para garantir o funcionamento contínuo e a otimização de seus sistemas.</p></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title fade-in">Sobre Nós</h2>
+                <div class="about-content">
+                    <div class="about-image fade-in"><img src="img/foto-ceo.jpg" alt="Thiago Franco" loading="lazy" width="380" height="380"></div>
+                    <div class="about-text fade-in">
+                        <h2>Thiago Franco</h2>
+                        <p>Profissional com mais de 12 anos de experiência em telecomunicações e 8 anos na área de infraestrutura de TI. Graduado em Redes de Computadores.</p>
+                        <h3>Visão</h3><p>Ser referência como empresa de serviços na área de Tecnologia da Informação.</p>
+                        <h3>Missão</h3><p>Solucionar através da tecnologia, as necessidades de nossos clientes.</p>
+                        <h3>Valores</h3><p>Ética, Sustentabilidade, Inovação, Comprometimento, Capacitação e Respeito.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clients">
+            <div class="container">
+                <h2 class="section-title fade-in">Nossos Clientes</h2>
+                <div class="fade-in">
+                    <article class="client-card"><img src="img/clientes/barra-space-center.jpg" alt="Barra Space Center" loading="lazy" width="120" height="120"><div><h3>Barra Space Center</h3><p>Garantimos a proteção e a estabilidade tecnológica do condomínio com uma solução integrada. Realizamos a implementação da infraestrutura crítica — incluindo cabeamento estruturado, CFTV Full HD e reconhecimento facial nas catracas — blindando o projeto com um contrato de manutenção preventiva e corretiva. Mais do que instalar tecnologia, asseguramos suporte ágil para que o sistema nunca falhe quando o cliente mais precisar.</p></div></article>
+                    <article class="client-card"><img src="img/clientes/spec-manutencao.jpg" alt="SPEC" loading="lazy" width="120" height="120"><div><h3>SPEC Manutenção e Projetos</h3><p>Executamos a implementação completa da infraestrutura de TI e segurança corporativa. O projeto integrou cabeamento estruturado de alta performance, Wi-Fi corporativo (Ubiquiti), CFTV IP Full HD e controle de acesso avançado. O grande diferencial foi a implantação do sistema PABX IP (Panasonic), que interligou a operação com escritórios internacionais, blindando o patrimônio e reduzindo drasticamente os custos operacionais de comunicação.</p></div></article>
+                    <article class="client-card">
+                        <img src="img/clientes/otg-odontologia.jpg" alt="OTG Odontologia Total Garritano" loading="lazy" width="120" height="120">
+                        <div>
+                            <h3>OTG Odontologia Total Garritano</h3>
+                            <p>Para garantir que a operação da clínica nunca pare, atuamos com um contrato de manutenção contínua e especializada. Assumimos a responsabilidade total pela performance da infraestrutura de TI, da rede de telecomunicações e das câmeras de segurança (CFTV Full HD). É a união de suporte ágil e monitoramento preventivo para blindar o patrimônio e otimizar o dia a dia da clínica.</p>
+                        </div>
+                    </article>
+               </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2 id="contact-title" class="section-title fade-in">Enviar mensagem</h2>
+                <div class="contact-wrapper fade-in">
+                    <div class="contact-info">
+                        <p>Conte seu desafio. Respondemos rapidamente com escopo, prazos e proposta comercial.</p>
+                        <div class="contact-details">
+                            
+                            <!-- ALTERAÇÃO WHATSAPP AQUI (Seção de Contato) -->
+                            <a href="https://wa.me/5521970239130?text=Olá%2C%20acessei%20o%20site%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." 
+                               target="_blank" 
+                               rel="noopener noreferrer" 
+                               class="whatsapp-link">
+                                <i class="bi bi-whatsapp"></i> (21) 97023-9130
+                            </a>
+                            
+                            <p><i class="bi bi-envelope-fill"></i> contato@tfst.com.br</p>
+                            <p><i class="bi bi-geo-alt-fill"></i> Rio de Janeiro - RJ</p>
+                            <p><i class="bi bi-briefcase-fill"></i> CNPJ 42.773.533/0001-56</p>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form action="enviar.php" method="POST" autocomplete="on">
+                            <input type="text" name="website" style="display:none" tabindex="-1">
+                            <div class="form-group"><label for="name">Nome</label><input type="text" id="name" name="name" placeholder="Seu nome" required></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="voce@empresa.com" required></div>
+                                <div class="form-group"><label for="phone">Telefone</label><input type="tel" id="phone" name="phone" placeholder="(21) 9xxxx-xxxx" required></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="interest">Tenho interesse em</label>
+                                <select id="interest" name="interest" required>
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="automacao">Automação Residencial</option>
+                                    <option value="controle-acesso">Controle de Acesso</option>
+                                    <option value="cabeamento">Cabeamento Estruturado</option>
+                                    <option value="cftv">CFTV IP</option>
+                                    <option value="vms">VMS</option>
+                                    <option value="assistencia">Assistência Técnica</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label for="message">Mensagem</label><textarea id="message" name="message" rows="5" placeholder="Descreva o projeto" required></textarea></div>
+                            <button type="submit" class="submit-button">Enviar Mensagem →</button>
+                            <p style="font-size:.8rem;text-align:center;margin-top:15px;opacity:.7">Ao enviar, você concorda com o uso dos dados para contato comercial.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ — REFATORADO -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <!-- COLUNA 1: Logo e Empresa -->
+            <div class="footer-column">
+                <h3><i class="bi bi-lightning-fill"></i> TF Soluções Tecnológicas.</h3>
+                <p class="footer-logo" style="font-size:0.95rem;margin-bottom:16px;margin-top:-8px;color:#cbd5e1">Thiago Franco Soluções Tecnológicas</p>
+                <p>Soluções tecnológicas completas para residências e empresas no Rio de Janeiro, com excelência, transparência e pontualidade.</p>
+                <p style="margin-top:16px;font-size:0.85rem;color:#8a9bb0">CNPJ: 42.773.533/0001-56</p>
+            </div>
+
+            <!-- COLUNA 2: Serviços -->
+            <div class="footer-column">
+                <h3>Serviços</h3>
+                <p><a href="controle-acesso.html">Controle de Acesso</a></p>
+                <p><a href="automacao-residencial.html">Automação Residencial</a></p>
+                <p><a href="cabeamento-estruturado.html">Cabeamento Estruturado</a></p>
+                <p><a href="cftv-ip.html">CFTV IP</a></p>
+                <p><a href="vms.html">VMS</a></p>
+                <p><a href="assistencia-tecnica.html">Assistência Técnica</a></p>
+            </div>
+
+            <!-- COLUNA 3: Contato -->
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <p>
+                   <!-- ALTERAÇÃO WHATSAPP AQUI (Rodapé) -->
+                   <a href="https://wa.me/5521970239130?text=Olá%2C%20acessei%20o%20site%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       style="display: flex; align-items: center; gap: 8px;">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i> (21) 97023-9130
+                    </a>
+                </p>
+                <p>
+                    <i class="bi bi-envelope-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    <a href="mailto:contato@tfst.com.br">contato@tfst.com.br</a>
+                </p>
+                <p>
+                    <i class="bi bi-geo-alt-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    Rio de Janeiro - RJ, Brasil
+                </p>
+            </div>
+        </div>
+
+        <!-- Rodapé inferior -->
+        <div class="footer-divider">
+            <p>&copy; 2026 TF Soluções Tecnológicas. Todos os direitos reservados. | Criado por KodIATech desenvolvimento de software.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            // fade-in
+            document.querySelectorAll('.fade-in').forEach(el=>{
+                new IntersectionObserver((entries,o)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}})},{threshold:.1}).observe(el)
+            });
+
+            // 1. PAINEL DE CONTROLE VIVO
+            const hero = document.getElementById('hero');
+            const cameras = document.querySelectorAll('.camera');
+            if(hero && cameras.length){
+                let mx=-9999, my=-9999;
+                hero.addEventListener('mousemove',e=>{
+                    const r=hero.getBoundingClientRect();
+                    mx=e.clientX-r.left; my=e.clientY-r.top;
+                });
+                hero.addEventListener('mouseleave',()=>{mx=my=-9999;cameras.forEach(c=>c.classList.remove('active'))});
+                hero.addEventListener('touchmove',e=>{const t=e.touches[0];const r=hero.getBoundingClientRect();mx=t.clientX-r.left;my=t.clientY-r.top},{passive:true});
+                function updateCams(){
+                    cameras.forEach(cam=>{
+                        const r=cam.getBoundingClientRect();const hr=hero.getBoundingClientRect();
+                        const cx=r.left+r.width/2-hr.left;const cy=r.top+r.height/2-hr.top;
+                        const d=Math.hypot(mx-cx,my-cy);
+                        cam.classList.toggle('active',d<200);
+                    });
+                    requestAnimationFrame(updateCams);
+                }
+                updateCams();
+            }
+
+            // 2. 3D TILT NOS SERVIÇOS
+            document.querySelectorAll('.service-card').forEach(card=>{
+                card.addEventListener('mousemove',e=>{
+                    const r=card.getBoundingClientRect();
+                    const x=e.clientX-r.left-r.width/2;
+                    const y=e.clientY-r.top-r.height/2;
+                    const rx=(-y/12).toFixed(2);
+                    const ry=(x/12).toFixed(2);
+                    card.style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+                    card.style.boxShadow=`${-ry*1.2}px ${rx*1.2}px 25px rgba(0,169,224,.18)`;
+                });
+                card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.boxShadow=''});
+            });
+        })
+    </script>
+</body>
+</html>

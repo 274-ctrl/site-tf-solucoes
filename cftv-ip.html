@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFTV IP - TF Soluções Tecnológicas</title>
+
+ <!-- TF Soluções - Favicon oficial -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta name="theme-color" content="#0a2540">
+    
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<style>
+:root{--primary:#0a2540;--secondary:#00a9e0;--light:#f0f4f8;--dark:#061e36}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Roboto',sans-serif;background:var(--light);color:#333;line-height:1.6}
+.navbar{background:var(--primary);padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.navbar .container{max-width:1200px;margin:auto;padding:0 20px}
+.navbar a{color:#fff;text-decoration:none;font-family:'Poppins';font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.container{max-width:1200px;margin:auto;padding:0 20px}
+
+/* HERO com imagem do cliente */
+.hero-cftv{position:relative;height:85vh;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+.hero-cftv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7);z-index:1}
+.hero-cftv::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%);z-index:2}
+.hero-content{position:relative;z-index:3;max-width:800px;padding:20px}
+.hero-content h1{font-family:'Poppins';font-size:4rem;font-weight:700;margin-bottom:10px;text-shadow:0 4px 20px rgba(0,169,224,.5);color:#a7e9ff}
+.hero-content p{font-size:1.5rem;font-weight:300}
+
+/* Seção azul TF */
+.intro-green{background:linear-gradient(135deg,var(--primary) 0%,#0d3a5f 100%);color:#fff;padding:80px 20px;text-align:center}
+.intro-green h2{font-family:'Poppins';font-size:2.5rem;font-weight:300;line-height:1.3;margin-bottom:25px}
+.intro-green p{max-width:700px;margin:0 auto;opacity:.9;font-size:1.1rem}
+
+/* Vantagens */
+.vantagens{padding:80px 20px;background:#fff}
+.vantagens h2{font-family:'Poppins';text-align:center;color:var(--primary);font-size:2.2rem;margin-bottom:60px;font-weight:600}
+.vant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;max-width:1100px;margin:0 auto}
+.vant-item{text-align:center;padding:0 15px}
+.vant-icon{width:80px;height:80px;margin:0 auto 20px;border:2px solid var(--secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--secondary);font-size:2rem}
+.vant-item h3{color:var(--primary);font-family:'Poppins';font-size:1.1rem;margin-bottom:12px;font-weight:600}
+.vant-item p{color:#666;font-size:.95rem;line-height:1.5}
+
+/* Séries */
+.serie{padding:60px 0;display:flex;align-items:center;min-height:580px;gap:60px}
+.serie .text{flex:1;padding:0 60px;display:flex;flex-direction:column;justify-content:center}
+.serie .image{flex:1;min-height:480px;background-size:contain;background-repeat:no-repeat;background-position:center;margin:0 20px}
+.serie.dark{background:#000;color:#fff}
+.serie.dark h2{color:#fff}
+.serie.green{background:linear-gradient(135deg,var(--primary) 0%,#0a2540 100%);color:#fff}
+.serie.light{background:#fff}
+.serie.light h2{color:#6c757d}
+.serie.light p{color:#868e96}
+.serie h2{font-family:'Poppins';font-size:2.2rem;font-weight:300;margin-bottom:25px;line-height:1.3;letter-spacing:-0.3px}
+.serie p{font-size:1rem;line-height:1.7;opacity:.75;margin-bottom:30px;max-width:500px;font-weight:300}
+.serie-tag{display:inline-flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:600;opacity:.8;border-top:1px solid currentColor;padding-top:15px;width:fit-content}
+.serie-tag i{font-size:1.5rem}
+.serie.reverse{flex-direction:row-reverse}
+
+/* Galeria projetos */
+.projetos{padding:80px 20px;background:var(--light)}
+.projetos h2{font-family:'Poppins';text-align:center;color:var(--primary);font-size:2rem;margin-bottom:50px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:25px;max-width:1200px;margin:0 auto}
+.gallery-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08);transition:.3s}
+.gallery-item:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.gallery-item img{width:100%;height:240px;object-fit:cover;display:block}
+
+.back-wrap{text-align:center;padding:60px 20px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--secondary);color:#fff;padding:14px 28px;border-radius:50px;text-decoration:none;font-weight:500}
+
+/* -------------------------------------------------------
+           RODAPÉ — REFATORADO
+           Layout em 3 colunas: Logo/Empresa | Serviços | Contato
+           ------------------------------------------------------- */
+        .footer {
+            background: #061e36;
+            color: var(--light);
+            padding: 60px 0 40px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,169,224,.2);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column p {
+            margin: 12px 0;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .footer-column a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: opacity .3s;
+        }
+
+        .footer-column a:hover {
+            opacity: .8;
+        }
+
+        .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo span { color: var(--secondary); }
+
+        .footer-divider {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            color: #8a9bb0;
+            font-size: 0.85rem;
+        }
+
+        @media(max-width:992px){
+            .services-grid{grid-template-columns:repeat(2,1fr)}
+            .about-content,.contact-wrapper{grid-template-columns:1fr;flex-direction:column}
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        @media(max-width:600px){
+            .services-grid{grid-template-columns:1fr}
+            .nav-links{display:none}
+            .form-row{grid-template-columns:1fr}
+        }
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="container"><a href="index.html"><i class="bi bi-arrow-left"></i> Voltar para TF Soluções</a></div></nav>
+
+<section class="hero-cftv">
+<video src="img/cftv/hero.mp4" autoplay muted loop playsinline></video>
+<div class="hero-content">
+<h1>CFTV IP</h1>
+<p>Muito mais que alta definição</p>
+</div>
+</section>
+
+<section class="intro-green">
+<div class="container">
+<h2>Dos projetos mais enxutos aos<br>de alta performance</h2>
+<p>Praticidade, tecnologia e inteligência para o monitoramento de ambientes de pequeno a grande porte, a tecnologia IP é a solução perfeita para o seu projeto.</p>
+</div>
+</section>
+
+<section class="vantagens">
+<h2>Vantagens da Tecnologia</h2>
+<div class="vant-grid">
+<div class="vant-item"><div class="vant-icon"><i class="bi bi-plug"></i></div><h3>Tecnologia flexível e instalação fácil</h3><p>O mesmo tipo de cabo usado na conexão do computador à internet pode ser aplicado num CFTV IP, dispensando a necessidade do cabo coaxial.</p></div>
+<div class="vant-item"><div class="vant-icon"><i class="bi bi-person-walking"></i></div><h3>Máximo de inteligência de vídeo</h3><p>Funções complexas como o Auto-tracking e o Mapa de calor ainda são exclusivas da tecnologia IP.</p></div>
+<div class="vant-item"><div class="vant-icon"><i class="bi bi-soundwave"></i></div><h3>Livre de ruídos e interferências</h3><p>A tecnologia IP é imune a ruídos e interferências, mesmo passando o cabo junto da rede elétrica, por exemplo.</p></div>
+<div class="vant-item"><div class="vant-icon"><i class="bi bi-clock-history"></i></div><h3>Equipamentos com alta durabilidade</h3><p>As instalações funcionam por longo período e não ficarão desatualizadas em pouco tempo, o cabeamento pode atingir até 25 anos de vida quando certificados.</p></div>
+<div class="vant-item"><div class="vant-icon"><i class="bi bi-hdd-stack"></i></div><h3>Funcionalidades exclusivas</h3><p>Garante a máxima performance de câmeras fisheye, com resolução de 12 MP, superior a 4K.</p></div>
+<div class="vant-item"><div class="vant-icon"><i class="bi bi-diagram-3"></i></div><h3>Sistema com expansão garantida</h3><p>Mantendo a mesma estrutura, é possível interligar dois grupos de câmeras com apenas um cabo.</p></div>
+</div>
+<div style="text-align:center;margin-top:40px;grid-column:1/-1"><div class="vant-item" style="max-width:400px;margin:0 auto"><div class="vant-icon"><i class="bi bi-hdd"></i></div><h3>Menos espaço no HD e na rede</h3><p>Com a compressão de vídeo H.265 e H.265+, os vídeos são transmitidos com a mesma qualidade, ocupam menos espaço de armazenamento e utilizam menos banda.</p></div></div>
+</section>
+
+<section class="serie dark">
+<div class="text"><div>
+<h2>A porta de entrada para a evolução</h2>
+<p>Desenvolvida para projetos enxutos, a série 1000 é o pontapé inicial para você evoluir e oferecer o futuro para seus clientes. Indicada para residências e pequenos estabelecimentos comerciais, ela possui funções práticas que facilitam o dia a dia, como acesso pela internet e ótima qualidade de imagem mesmo em ambientes noturnos. Tudo isso com baixo investimento.</p>
+<div class="serie-tag"><i class="bi bi-house"></i> SÉRIE 1000</div>
+</div></div>
+<div class="image" style="background-image:url('img/cftv/serie1000.jpg')"></div>
+</section>
+
+<section class="serie green reverse">
+<div class="text"><div>
+<h2>O upgrade para um projeto mais completo</h2>
+<p>Perfeita para projetos intermediários, a série 3000 tem funções diferenciadas. Com produtos mais sofisticados, ela é ideal para condomínios, médios estabelecimentos comerciais e locais que exijam equipamentos robustos com altíssima qualidade de imagem. O toque de inteligência que vai fazer diferença no seu projeto.</p>
+<div class="serie-tag"><i class="bi bi-buildings"></i> SÉRIE 3000</div>
+</div></div>
+<div class="image" style="background-image:url('img/cftv/serie3000.jpg')"></div>
+</section>
+
+<section class="serie light">
+<div class="text"><div>
+<h2 style="color:var(--primary)">A ascensão para a alta performance</h2>
+<p style="color:#555">Com funções avançadas, a série 5000 é destinada a grandes projetos, como redes de supermercados, hotéis, hospitais e grandes condomínios, onde alto desempenho e segurança são indispensáveis. Produtos profissionais de alta performance e recursos tecnológicos exclusivos.</p>
+<div class="serie-tag" style="color:var(--primary);border-color:var(--primary)"><i class="bi bi-building"></i> SÉRIE 5000</div>
+</div></div>
+<div class="image" style="background-image:url('img/cftv/serie5000.jpg')"></div>
+</section>
+
+<section class="serie dark">
+<div class="text"><div>
+<h2>Altíssima tecnologia para ultraprojetos</h2>
+<p>Os produtos especiais de CFTV IP são ideais para projetos robustos e tecnológicos. A série 7000 contém tecnologias de última geração, como leitura automática de placas de veículos, imagens coloridas em baixíssima luminosidade, contagem de pessoas, mapa de calor, zoom de 45x e muito mais.</p>
+<div class="serie-tag"><i class="bi bi-cpu"></i> SÉRIE 7000</div>
+</div></div>
+<div class="image" style="background-image:url('img/cftv/serie7000.jpg')"></div>
+</section>
+
+<section class="projetos">
+
+<!--Projetos Realizados pela TF Soluções
+
+<h2>  </h2>
+<div class="gallery">
+<div class="gallery-item"><img src="img/servicos/cftv-ip/foto1.jpg" alt="Projeto CFTV" onerror="this.parentElement.style.display='none'"></div>
+<div class="gallery-item"><img src="img/servicos/cftv-ip/foto2.jpg" alt="Projeto CFTV" onerror="this.parentElement.style.display='none'"></div>
+<div class="gallery-item"><img src="img/servicos/cftv-ip/foto3.jpg" alt="Projeto CFTV" onerror="this.parentElement.style.display='none'"></div>
+<div class="gallery-item"><img src="img/servicos/cftv-ip/foto4.jpg" alt="Projeto CFTV" onerror="this.parentElement.style.display='none'"></div>
+<div class="gallery-item"><img src="img/servicos/cftv-ip/foto5.jpg" alt="Projeto CFTV" onerror="this.parentElement.style.display='none'"></div>
+<div class="gallery-item"><img src="img/servicos/cftv-ip/foto6.jpg" alt="Projeto CFTV" onerror="this.parentElement.style.display='none'"></div>
+-->
+</div>
+<div class="back-wrap"><a href="index.html#services" class="back-btn"><i class="bi bi-grid"></i> Ver todos os serviços</a></div>
+</section>
+
+  <!-- RODAPÉ — REFATORADO -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <!-- COLUNA 1: Logo e Empresa -->
+            <div class="footer-column">
+                <h3><i class="bi bi-lightning-fill"></i> TF Soluções Tecnológicas.</span></h3>
+                <p class="footer-logo" style="font-size:0.95rem;margin-bottom:16px;margin-top:-8px;color:#cbd5e1">Thiago Franco Soluções Tecnológicas</p>
+                <p>Soluções tecnológicas completas para residências e empresas no Rio de Janeiro, com excelência, transparência e pontualidade.</p>
+                <p style="margin-top:16px;font-size:0.85rem;color:#8a9bb0">CNPJ: 42.773.533/0001-56</p>
+            </div>
+
+            <!-- COLUNA 2: Serviços -->
+            <div class="footer-column">
+                <h3>Serviços</h3>
+                <p><a href="controle-acesso.html">Controle de Acesso</a></p>
+                <p><a href="automacao-residencial.html">Automação Residencial</a></p>
+                <p><a href="cabeamento-estruturado.html">Cabeamento Estruturado</a></p>
+                <p><a href="cftv-ip.html">CFTV IP</a></p>
+                <p><a href="vms.html">VMS</a></p>
+                <p><a href="assistencia-tecnica.html">Assistência Técnica</a></p>
+            </div>
+
+            <!-- COLUNA 3: Contato -->
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <p>
+                    <i class="bi bi-telephone-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    <a href="tel:+5521970239130">(21) 97023-9130</a>
+                </p>
+                <p>
+                    <i class="bi bi-envelope-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    <a href="mailto:contato@tfst.com.br">contato@tfst.com.br</a>
+                </p>
+                <p>
+                    <i class="bi bi-geo-alt-fill" style="color:var(--secondary);margin-right:8px"></i>
+                    Rio de Janeiro - RJ, Brasil
+                </p>
+            </div>
+        </div>
+
+        <!-- Rodapé inferior -->
+        <div class="footer-divider">
+            <p>&copy; 2026 TF Soluções Tecnológicas. Todos os direitos reservados. | Criado por KodIATech desenvolvimento de software.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>
+
+

@@ -1,0 +1,18 @@
+# Variáveis de ambiente / segredos
+.env
+config.php
+
+# Dependências
+/vendor/
+
+# Logs
+*.log
+error_log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,35 @@
+# ============================================================================
+# ROBOTS.TXT - TF SOLUÇÕES TECNOLÓGICAS
+# ============================================================================
+# ESTAGIÁRIO: Este arquivo controla TODOS os robôs (Google, Bing, etc)
+# Um erro aqui pode tirar seu site do Google. Teste em: robots.txt Tester
+# ============================================================================
+
+User-agent: *
+# Bloqueia áreas sensíveis
+Disallow: /logs/
+Disallow: /vendor/
+Disallow: /cgi-bin/
+Disallow: /.git/
+Disallow: /.env
+
+# Bloqueia arquivos de sistema
+Disallow: /enviar.php
+Disallow: /obrigado.html
+Disallow: /*.log$
+
+# Libera tudo o resto
+Allow: /
+
+# IMPORTANTE: Aponta para o sitemap
+Sitemap: https://www.tfst.com.br/sitemap.xml
+
+# Bloqueia bots maliciosos conhecidos
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
