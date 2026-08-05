@@ -1,0 +1,10 @@
+{
+    "name": "tfsolucoestecnologicas/site",
+    "description": "Site institucional da TF Soluções Tecnológicas",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "phpmailer/phpmailer": "^7.0",
+        "twilio/sdk": "^8.11"
+    }
+}
