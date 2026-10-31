@@ -53,7 +53,7 @@ O fluxo do formulário de contato funciona assim:
 **Pré-requisitos:** PHP 8+, Composer, acesso a um servidor SMTP (ex: conta Microsoft 365)
 
 ```bash
-git clone https://github.com/274-ctrl/site-tf-solucoes.git
+git clone https://github.com/Pedro274-ctrl/site-tf-solucoes.git
 cd site-tf-solucoes
 
 composer install
